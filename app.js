@@ -26,23 +26,27 @@ function makeTextCanvas(name) {
   c.width = TEXT_W; c.height = TEXT_H;
   const x = c.getContext('2d');
   x.clearRect(0, 0, TEXT_W, TEXT_H);
-  const font = '700 152px Aref, Cairo, serif';
-  x.font = font;
+  // مقاس الخط على حسب طول الاسم: الأسماء القصيرة تكبر عشان تبان
   x.textAlign = 'center';
   x.textBaseline = 'middle';
+  x.font = '700 100px Aref, Cairo, serif';
+  const w100 = x.measureText(name).width || 1;
+  let size = Math.round(100 * (TEXT_W * 0.72) / w100);
+  size = Math.max(84, Math.min(248, size));
+  x.font = '700 ' + size + 'px Aref, Cairo, serif';
   // ظل الحفر (الجزء الغائر)
   x.fillStyle = 'rgba(38,26,10,.55)';
-  x.fillText(name, TEXT_W / 2 + 2.5, TEXT_H / 2 + 3.5, TEXT_W * 0.9);
+  x.fillText(name, TEXT_W / 2 + 2.5, TEXT_H / 2 + 3.5, TEXT_W * 0.92);
   // الحافة اللامعة
   x.fillStyle = 'rgba(255,246,220,.30)';
-  x.fillText(name, TEXT_W / 2 - 2, TEXT_H / 2 - 2.5, TEXT_W * 0.9);
+  x.fillText(name, TEXT_W / 2 - 2, TEXT_H / 2 - 2.5, TEXT_W * 0.92);
   // قلب الحفر الذهبي
   const g = x.createLinearGradient(0, TEXT_H * 0.2, 0, TEXT_H * 0.85);
   g.addColorStop(0, '#f3dda6');
   g.addColorStop(.5, '#c99f52');
   g.addColorStop(1, '#8e6b2c');
   x.fillStyle = g;
-  x.fillText(name, TEXT_W / 2, TEXT_H / 2, TEXT_W * 0.9);
+  x.fillText(name, TEXT_W / 2, TEXT_H / 2, TEXT_W * 0.92);
   return c;
 }
 
@@ -337,7 +341,7 @@ function boot3D() {
 
 if (document.fonts && document.fonts.load) {
   Promise.race([
-    Promise.all([document.fonts.load('700 152px Aref'), document.fonts.ready]),
+    Promise.all([document.fonts.load('700 200px Aref'), document.fonts.ready]),
     new Promise((r) => setTimeout(r, 1200))
   ]).then(boot3D).catch(boot3D);
 } else {
