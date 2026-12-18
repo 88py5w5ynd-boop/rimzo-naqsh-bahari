@@ -15,34 +15,34 @@ const stage = $('#stage');
 const canvas = $('#gl');
 let renderer, scene, camera, mugGroup, decalTex, decalCanvas, decalCtx, spark, sparkLight, particles, pGeo, pPos, pLife;
 let running = false, raf = 0;
-let progress = 1, targetProgress = 1, revealStart = 0;
+let progress = 1, targetProgress = 1, revealStart = 0, lastPaint = 0;
 let rotY = 0, rotTarget = 0, dragging = false, lastX = 0, vel = 0;
 let clock, textCanvas;
 
-const TEXT_W = 640, TEXT_H = 290;
+const TEXT_W = 640, TEXT_H = 280;
 
 function makeTextCanvas(name) {
   const c = document.createElement('canvas');
   c.width = TEXT_W; c.height = TEXT_H;
   const x = c.getContext('2d');
   x.clearRect(0, 0, TEXT_W, TEXT_H);
-  const font = '700 118px Aref, Cairo, serif';
+  const font = '700 152px Aref, Cairo, serif';
   x.font = font;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   // ظل الحفر (الجزء الغائر)
   x.fillStyle = 'rgba(38,26,10,.55)';
-  x.fillText(name, TEXT_W / 2 + 2, TEXT_H / 2 + 3, TEXT_W * 0.88);
+  x.fillText(name, TEXT_W / 2 + 2.5, TEXT_H / 2 + 3.5, TEXT_W * 0.9);
   // الحافة اللامعة
   x.fillStyle = 'rgba(255,246,220,.30)';
-  x.fillText(name, TEXT_W / 2 - 1.5, TEXT_H / 2 - 2, TEXT_W * 0.88);
+  x.fillText(name, TEXT_W / 2 - 2, TEXT_H / 2 - 2.5, TEXT_W * 0.9);
   // قلب الحفر الذهبي
   const g = x.createLinearGradient(0, TEXT_H * 0.2, 0, TEXT_H * 0.85);
   g.addColorStop(0, '#f3dda6');
   g.addColorStop(.5, '#c99f52');
   g.addColorStop(1, '#8e6b2c');
   x.fillStyle = g;
-  x.fillText(name, TEXT_W / 2, TEXT_H / 2, TEXT_W * 0.88);
+  x.fillText(name, TEXT_W / 2, TEXT_H / 2, TEXT_W * 0.9);
   return c;
 }
 
@@ -119,11 +119,11 @@ function buildScene() {
 
   // اليد
   const handle = new THREE.Mesh(
-    new THREE.TorusGeometry(0.3, 0.072, 9, 26, Math.PI * 1.25),
+    new THREE.TorusGeometry(0.27, 0.068, 9, 26, Math.PI * 1.45),
     new THREE.MeshStandardMaterial({ color: 0xe9dfcc, roughness: 0.48, metalness: 0.03 })
   );
-  handle.position.set(0.68, 0.62, 0);
-  handle.rotation.z = Math.PI * 0.38;
+  handle.position.set(0.7, 0.6, 0);
+  handle.rotation.z = -Math.PI * 0.725;
   mugGroup.add(handle);
 
   // شريط الحفر المنحني على وش المج
@@ -209,7 +209,8 @@ function frame() {
     const k = reduceMotion ? 1 : Math.min(1, (performance.now() - revealStart) / 2100);
     progress = k;
     const ease = 1 - Math.pow(1 - progress, 3);
-    paintDecal(ease);
+    // نقلل رفع التكستشر: مرة كل ٤٥ مللي ثانية
+    if (performance.now() - lastPaint > 45 || progress >= 1) { paintDecal(ease); lastPaint = performance.now(); }
     const R = 0.736, ARC = 1.62;
     const ang = ARC / 2 - ARC * ease;
     spark.position.set(Math.sin(ang) * (R + 0.012), 0.6, Math.cos(ang) * (R + 0.012));
@@ -336,7 +337,7 @@ function boot3D() {
 
 if (document.fonts && document.fonts.load) {
   Promise.race([
-    Promise.all([document.fonts.load('700 118px Aref'), document.fonts.ready]),
+    Promise.all([document.fonts.load('700 152px Aref'), document.fonts.ready]),
     new Promise((r) => setTimeout(r, 1200))
   ]).then(boot3D).catch(boot3D);
 } else {
