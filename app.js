@@ -200,6 +200,7 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = w < 420 ? 46 : 38;
+  if (mugGroup) mugGroup.scale.setScalar(w < 480 ? 0.88 : 1);
   camera.updateProjectionMatrix();
 }
 
