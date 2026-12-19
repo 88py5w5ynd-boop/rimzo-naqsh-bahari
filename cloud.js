@@ -10,8 +10,8 @@
   var isAdmin = /admin\.html$/.test(location.pathname);
   var rowUrl = SUPA + '/rest/v1/site_data?site_id=eq.' + encodeURIComponent(SITE) + '&key=eq.' + encodeURIComponent(KEY);
 
-  /* ---------- صفحات الموقع: بنجيب بيانات المحل قبل ما الصفحة ترسم ---------- */
-  if (!isAdmin) {
+  /* ---------- بنجيب بيانات المحل من السحابة قبل ما الصفحة (أو اللوحة) تقرا ---------- */
+  function hydrate() {
     try {
       var x = new XMLHttpRequest();
       x.open('GET', rowUrl + '&select=value', false);
@@ -26,8 +26,9 @@
         }
       }
     } catch (e) {}
-    return;
   }
+  hydrate();
+  if (!isAdmin) return;
 
   /* ---------- لوحة التحكم: كل حفظ بيتبعت للسحابة ---------- */
   function sess() { try { return JSON.parse(localStorage.getItem(SESS) || 'null'); } catch (e) { return null; } }
