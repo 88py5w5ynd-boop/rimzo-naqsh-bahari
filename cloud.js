@@ -105,14 +105,21 @@
   /* لو الدخول للسحابة نجح واللوحة لسه مقفولة، بنكمّل الدخول تلقائي */
   function autoRetryGate() {
     setTimeout(function () {
-      var gate = document.querySelector('#gate:not([hidden]), #login:not([hidden]), .gate:not([hidden])');
-      if (!gate) return;
-      var btn = Array.prototype.slice.call(document.querySelectorAll('button, input[type=submit]')).filter(function (b) {
-        return /دخول|دخول اللوحة/i.test(b.textContent || b.value || '');
+      var pw = Array.prototype.slice.call(document.querySelectorAll('input[type=password]')).filter(function (i) {
+        return i.offsetParent !== null;
       })[0];
+      if (!pw) return;
+      var form = pw.closest('form');
+      var btn = form ? form.querySelector('button, input[type=submit]') : null;
+      if (!btn) {
+        btn = Array.prototype.slice.call(document.querySelectorAll('button, input[type=submit]')).filter(function (b) {
+          return b.offsetParent !== null && /دخول/i.test(b.textContent || b.value || '');
+        })[0];
+      }
       if (btn) btn.click();
-    }, 500);
+    }, 600);
   }
+
   var loggingIn = false, tried = {};
   function cloudLogin(pw) {
     if (!pw) return Promise.resolve(false);
