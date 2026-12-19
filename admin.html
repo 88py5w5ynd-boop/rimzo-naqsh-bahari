@@ -2,150 +2,44 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة إدارة نُقش بحري</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a1113">
-<link rel="stylesheet" href="admin.css?v=7">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff'>ر</text></svg>">
+<link rel="stylesheet" href="assets/css/admin.css">
 </head>
-<body class="admin">
+<body>
 
-<!-- شاشة الدخول -->
-<div id="login">
-  <div class="a-wrap">
-    <div class="login">
-      <h1>لوحة إدارة المحل</h1>
-      <p>اكتب باسورد المحل. الباسورد بيتحفظ على الجهاز ده بس.</p>
-      <div class="f">
-        <label for="pw">الباسورد</label>
-        <input id="pw" type="password" autocomplete="current-password" inputmode="text">
-      </div>
-      <div class="err" id="pwErr"></div>
-      <button class="btn btn-gold" id="loginBtn" style="width:100%;margin-top:6px">دخول</button>
-      <p class="hint" style="margin-top:12px">الباسورد الافتراضي للديمو: <b style="color:#e9cd92">naqsh2026</b> — غيّره من الإعدادات.</p>
-      <p class="hint"><a href="index.html" style="color:#9a9284">← رجوع للموقع</a></p>
-    </div>
-  </div>
+<div id="login" class="login">
+  <form id="login-form" class="loginbox">
+    <h1>لوحة الإدارة</h1>
+    <p id="site-name" class="sub"></p>
+    <label class="fld">
+      <span>كلمة السر</span>
+      <input id="pw" type="password" autocomplete="current-password" required>
+    </label>
+    <button id="login-btn" class="btn wide" type="submit">دخول</button>
+    <p class="note">الدخول لصاحب المحل بس.</p>
+  </form>
 </div>
 
-<!-- اللوحة -->
-<div id="app" style="display:none">
-  <div class="a-wrap">
-    <div class="a-top">
-      <h1>إدارة «نُقش بحري»</h1>
-      <div class="spacer"></div>
-      <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">افتح الموقع</a>
-      <button class="btn btn-ghost btn-sm" id="logout">خروج</button>
+<div id="app" hidden>
+  <header class="topbar">
+    <strong id="site-name2"></strong>
+    <div class="actions">
+      <button id="view" class="btn ghost" type="button">الموقع</button>
+      <button id="logout" class="btn ghost" type="button">خروج</button>
+      <button id="save" class="btn" type="button">حفظ</button>
     </div>
-
-    <div class="tabs" id="tabs">
-      <button class="tab on" data-tab="products">المنتجات</button>
-      <button class="tab" data-tab="cats">الأقسام</button>
-      <button class="tab" data-tab="offers">العروض</button>
-      <button class="tab" data-tab="settings">الإعدادات</button>
-      <button class="tab" data-tab="data">البيانات</button>
-    </div>
-
-    <div class="panel on" id="p-products">
-      <div class="box">
-        <h3>المنتجات <button class="btn btn-gold btn-sm" id="addProduct" style="margin-inline-start:auto">+ منتج جديد</button></h3>
-        <p class="hint">الترتيب من فوق لتحت هو ترتيب الظهور في الموقع جوه كل قسم. غيّر ترتيب الأقسام نفسها من تبويب «الأقسام».</p>
-      </div>
-      <div id="prodList"></div>
-    </div>
-
-    <div class="panel" id="p-cats">
-      <div class="box">
-        <h3>الأقسام <button class="btn btn-gold btn-sm" id="addCat" style="margin-inline-start:auto">+ قسم جديد</button></h3>
-        <p class="hint">اسم القسم بيظهر في الموقع كفلتر للزوار. الخصم على القسم بيتطبق على كل منتجاته اللي ملهاش خصم خاص.</p>
-      </div>
-      <div id="catList"></div>
-    </div>
-
-    <div class="panel" id="p-offers">
-      <div class="box">
-        <h3>عروض سريعة</h3>
-        <p class="hint">أبسط شكل بيشتغل: خصم بالنسبة على منتج، أو خصم على قسم كله، أو «اشترِ ٢ والتالت هدية» لمنتج.</p>
-      </div>
-      <div id="offersList"></div>
-    </div>
-
-    <div class="panel" id="p-settings">
-      <div class="box">
-        <h3>بيانات المحل</h3>
-        <div class="f2">
-          <div class="f"><label>اسم المحل</label><input id="sBrand"></div>
-          <div class="f"><label>السطر التحت الاسم</label><input id="sTagline"></div>
-          <div class="f"><label>رقم التليفون (يظهر للزوار)</label><input id="sPhone"></div>
-          <div class="f"><label>رقم واتساب بصيغة دولية</label><input id="sWa" inputmode="numeric"><span class="hint">مثال: 201000000000 — من غير + أو مسافات</span></div>
-          <div class="f"><label>العملة</label><input id="sCur"></div>
-        </div>
-        <div class="f"><label>العنوان</label><input id="sAddr"></div>
-        <div class="f"><label>مواعيد الشغل</label><input id="sHours"></div>
-        <div class="f"><label>سطر التوصيل</label><input id="sDeliver"></div>
-        <button class="btn btn-gold" id="saveSettings">حفظ البيانات</button>
-      </div>
-      <div class="box">
-        <h3>باسورد اللوحة</h3>
-        <div class="f2">
-          <div class="f"><label>الباسورد الحالي</label><input id="pwOld" type="password"></div>
-          <div class="f"><label>الباسورد الجديد</label><input id="pwNew" type="password"></div>
-        </div>
-        <button class="btn btn-ghost" id="savePw">تغيير الباسورد</button>
-        <div class="err" id="pwMsg"></div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-data">
-      <div class="box">
-        <h3>نسخة احتياطية</h3>
-        <p class="hint">البيانات كلها محفوظة على المتصفح بتاعك (localStorage). صدّر ملف JSON كل فترة، أو استورد ملف قديم.</p>
-        <div class="row">
-          <button class="btn btn-gold btn-sm" id="exportBtn">تصدير JSON</button>
-          <label class="btn btn-ghost btn-sm" style="cursor:pointer">استيراد JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label>
-          <button class="btn btn-ghost btn-sm" id="resetBtn" style="border-color:#7a3b36;color:#e0857f">رجوع للبيانات الأصلية</button>
-        </div>
-        <div class="err" id="dataMsg"></div>
-      </div>
-      <div class="box">
-        <h3>حجم البيانات</h3>
-        <p class="hint" id="sizeInfo">—</p>
-      </div>
-    </div>
-  </div>
+  </header>
+  <main id="panels"></main>
+  <footer class="foot">أي تعديل بتعمله هنا بيظهر للزوار على طول بعد ما تدوس حفظ.</footer>
 </div>
 
-<!-- نافذة تعديل منتج -->
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h3 id="mTitle">منتج</h3>
-    <div class="f"><label>اسم المنتج</label><input id="fName" maxlength="60"></div>
-    <div class="f"><label>وصف قصير</label><textarea id="fDesc" maxlength="160"></textarea></div>
-    <div class="f2">
-      <div class="f"><label>السعر (ديمو)</label><input id="fPrice" type="number" min="0" step="1" inputmode="numeric"></div>
-      <div class="f"><label>القسم</label><select id="fCat"></select></div>
-      <div class="f"><label>خصم ٪ (فاضي = مفيش)</label><input id="fDisc" type="number" min="0" max="90" step="1" inputmode="numeric"></div>
-    </div>
-    <div class="f">
-      <label>الصورة</label>
-      <div class="thumb-edit">
-        <div class="pv" id="fPv">—</div>
-        <label class="btn btn-ghost btn-sm" style="cursor:pointer">ارفع صورة<input type="file" id="fImg" accept="image/*" hidden></label>
-        <button class="btn btn-ghost btn-sm" id="fImgClear">امسح الصورة</button>
-      </div>
-      <span class="hint">الصورة بتتصغر أوتوماتيك وبتتحفظ جوه البيانات (data URL) — مفيش سيرفر.</span>
-    </div>
-    <label class="switch"><input type="checkbox" id="fBogo"> «اشترِ ٢ والتالت هدية» على المنتج ده</label>
-    <div class="row" style="margin-top:14px">
-      <button class="btn btn-gold" id="fSave">حفظ</button>
-      <button class="btn btn-ghost" id="fCancel">إلغاء</button>
-      <span class="err" id="fErr"></span>
-    </div>
-  </div>
-</div>
+<div id="toast" class="toast"></div>
 
-<script src="cloud.js?v=4"></script>
-<script src="store.js?v=8"></script>
-<script src="admin.js?v=7"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/admin.js"></script>
 </body>
 </html>
