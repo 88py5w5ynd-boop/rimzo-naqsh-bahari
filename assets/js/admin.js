@@ -36,6 +36,7 @@
   /* ---------- الدخول ---------- */
   function boot() {
     $('#site-name').textContent = M.title || M.site;
+    if ($('#site-name2')) $('#site-name2').textContent = M.title || M.site;
     if (window.Cloud.session()) showEditor();
     $('#login-form').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -199,7 +200,13 @@
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-add');
         if (!state[k]) state[k] = [];
-        if (k === 'products') state[k].push({ name: 'منتج جديد', price: 0, img: '' });
+        if (k === 'products') {
+          var it = {};
+          ((SCHEMA.products && SCHEMA.products.fields) || []).forEach(function (f) { it[f.k] = ''; });
+          if ('name' in it) it.name = 'منتج جديد';
+          if ('title' in it) it.title = 'عمل جديد';
+          state[k].push(it);
+        }
         else if (k === 'shipping') state[k].push({ label: 'توصيل', price: 0, note: '' });
         else state[k].push({});
         render();
