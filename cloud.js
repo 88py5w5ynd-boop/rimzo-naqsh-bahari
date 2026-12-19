@@ -100,7 +100,28 @@
   };
 
   /* ---------- شريط دخول صاحب المحل ---------- */
+  var loggingIn = false, tried = {};
+  function cloudLogin(pw) {
+    if (!pw || loggingIn || tried[pw]) return;
+    tried[pw] = 1; loggingIn = true;
+    fetch(SUPA + '/auth/v1/token?grant_type=password', {
+      method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: OWNER_EMAIL, password: pw })
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error('كلمة السر غلط');
+        setSess(j);
+        var b = document.getElementById('cloudLogin'); if (b) b.remove();
+        document.body.style.paddingTop = '';
+        badge('مربوط بالسحابة ✓ أي تعديل هينشر على الموقع', true);
+      });
+    }).catch(function (e) {
+      var err = document.getElementById('cloudErr'); if (err) err.textContent = e.message;
+    }).then(function () { loggingIn = false; });
+  }
+
   function loginBar() {
+    if (document.getElementById('cloudLogin')) return;
     var bar = document.createElement('div');
     bar.id = 'cloudLogin';
     bar.style.cssText = 'position:fixed;top:0;right:0;left:0;z-index:9998;background:#1F1B16;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font:14px system-ui';
@@ -112,21 +133,17 @@
     document.body.style.paddingTop = '56px';
     document.getElementById('cloudGo').onclick = function () {
       var pw = document.getElementById('cloudPw').value;
-      document.getElementById('cloudErr').textContent = '';
-      fetch(SUPA + '/auth/v1/token?grant_type=password', {
-        method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: OWNER_EMAIL, password: pw })
-      }).then(function (r) {
-        return r.json().then(function (j) {
-          if (!r.ok) throw new Error('كلمة السر غلط');
-          setSess(j);
-          bar.remove();
-          document.body.style.paddingTop = '';
-          badge('داخل ✓ أي تعديل هينشر على الموقع', true);
-        });
-      }).catch(function (e) { document.getElementById('cloudErr').textContent = e.message; });
+      var err = document.getElementById('cloudErr'); if (err) err.textContent = '';
+      cloudLogin(pw);
     };
   }
+
+  /* لو المستخدم كتب الباسورد في خانة اللوحة نفسها، بنستخدمه للسحابة كمان من غير ما نطلب مرتين */
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.type === 'password' && t.value && t.value.length >= 4 && !token()) cloudLogin(t.value);
+  }, true);
+
   if (!token()) loginBar();
   else badge('مربوط بالسحابة ✓', true);
 })();
