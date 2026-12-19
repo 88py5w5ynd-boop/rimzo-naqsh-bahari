@@ -101,6 +101,18 @@
   };
 
   /* ---------- شريط دخول صاحب المحل ---------- */
+
+  /* لو الدخول للسحابة نجح واللوحة لسه مقفولة، بنكمّل الدخول تلقائي */
+  function autoRetryGate() {
+    setTimeout(function () {
+      var gate = document.querySelector('#gate:not([hidden]), #login:not([hidden]), .gate:not([hidden])');
+      if (!gate) return;
+      var btn = Array.prototype.slice.call(document.querySelectorAll('button, input[type=submit]')).filter(function (b) {
+        return /دخول|دخول اللوحة/i.test(b.textContent || b.value || '');
+      })[0];
+      if (btn) btn.click();
+    }, 500);
+  }
   var loggingIn = false, tried = {};
   function cloudLogin(pw) {
     if (!pw) return Promise.resolve(false);
@@ -117,6 +129,7 @@
         var b = document.getElementById('cloudLogin'); if (b) b.remove();
         document.body.style.paddingTop = '';
         badge('مربوط بالسحابة ✓ أي تعديل هينشر على الموقع', true);
+        autoRetryGate();
         return true;
       });
     }).catch(function (e) {
