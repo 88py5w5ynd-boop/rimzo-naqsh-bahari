@@ -16,7 +16,7 @@ window.DEFAULTS = {
     heroImg: 'assets/img/hero.webp?v=3',
     aboutTitle: 'كل قطعة بتخرج من الورشة بإيدينا',
     aboutText: 'بنحفر ونجمّع كل قطعة في ورشتنا في محرم بك، مش بنستورد حاجة جاهزة.\nولو الاسم طويل أو الخط مش واضح، بنكلمك قبل ما ننفذ عشان القطعة تطلع صح من أول مرة.',
-    aboutImg: 'assets/img/about.webp?v=2'
+    aboutImg: 'assets/img/about.webp?v=3'
   },
   steps: [
     { n: '١', title: 'ابعت الاسم والخط', text: 'قولنا الاسم والتاريخ، وتختار الخط من التلاتة اللي بنشتغل بيهم.' },
@@ -24,14 +24,14 @@ window.DEFAULTS = {
     { n: '٣', title: 'نجهز ونسلّم', text: 'الحفر والتغليف في ٤٨ ساعة، والتسليم في المحل أو توصيل.' }
   ],
   products: [
-    { name: 'لوحة خشب بالاسم', price: 450, unit: 'للقطعة', img: 'assets/img/p1.webp?v=2', badge: 'الأكثر طلبًا', desc: 'خشب زان ٣٠×٢٠، حفر بالاسم والتاريخ.' },
-    { name: 'برواز اكريليك', price: 380, unit: 'للقطعة', img: 'assets/img/p2.webp?v=2', badge: '', desc: 'اكريليك ٤ مم بقاعدة خشب، للصور والأسماء.' },
-    { name: 'ميدالية مفاتيح', price: 120, unit: 'للقطعة', img: 'assets/img/p3.webp?v=2', badge: '', desc: 'خشب خفيف بحرف أو اسم صغير، تصلح هدية سريعة.' },
-    { name: 'مج خشب', price: 320, unit: 'للقطعة', img: 'assets/img/p4.webp?v=2', badge: '', desc: 'مج سيراميك بغلاف خشب محفور عليه الاسم.' },
-    { name: 'سلسلة بالاسم', price: 300, unit: 'للقطعة', img: 'assets/img/p5.webp?v=2', badge: '', desc: 'ستانلس ستيل مطلي، الاسم محفور بالليزر.' },
+    { name: 'لوحة خشب بالاسم', price: 450, unit: 'للقطعة', img: 'assets/img/p1.webp?v=3', badge: 'الأكثر طلبًا', desc: 'خشب زان ٣٠×٢٠، حفر بالاسم والتاريخ.' },
+    { name: 'برواز اكريليك', price: 380, unit: 'للقطعة', img: 'assets/img/p2.webp?v=3', badge: '', desc: 'اكريليك ٤ مم بقاعدة خشب، للصور والأسماء.' },
+    { name: 'ميدالية مفاتيح', price: 120, unit: 'للقطعة', img: 'assets/img/p3.webp?v=3', badge: '', desc: 'خشب خفيف بحرف أو اسم صغير، تصلح هدية سريعة.' },
+    { name: 'مج خشب', price: 320, unit: 'للقطعة', img: 'assets/img/p4.webp?v=3', badge: '', desc: 'مج سيراميك بغلاف خشب محفور عليه الاسم.' },
+    { name: 'سلسلة بالاسم', price: 300, unit: 'للقطعة', img: 'assets/img/p5.webp?v=3', badge: '', desc: 'ستانلس ستيل مطلي، الاسم محفور بالليزر.' },
     { name: 'برواز صور محفور', price: 550, unit: 'للقطعة', img: 'assets/img/p6.webp?v=3', badge: '', desc: 'برواز خشب ٤٠×٢٥ بالاسم والتاريخ، للصور.' },
-    { name: 'كوب زجاج مزدوج', price: 400, unit: 'للقطعة', img: 'assets/img/p7.webp?v=2', badge: '', desc: 'كوب زجاج بحفر داخلي، مع علبة هدية.' },
-    { name: 'بوكس هدية كامل', price: 750, unit: 'للطلب', img: 'assets/img/p8.webp?v=2', badge: 'هدية جاهزة', desc: 'مج + ميدالية + كارت، في بوكس بتغليف كرافت.' }
+    { name: 'كوب زجاج مزدوج', price: 400, unit: 'للقطعة', img: 'assets/img/p7.webp?v=3', badge: '', desc: 'كوب زجاج بحفر داخلي، مع علبة هدية.' },
+    { name: 'بوكس هدية كامل', price: 750, unit: 'للطلب', img: 'assets/img/p8.webp?v=3', badge: 'هدية جاهزة', desc: 'مج + ميدالية + كارت، في بوكس بتغليف كرافت.' }
   ],
   why: [
     { title: 'خشب طبيعي', text: 'زان وأرو، مش MDF رخيص.' },
