@@ -103,9 +103,11 @@
   /* ---------- شريط دخول صاحب المحل ---------- */
   var loggingIn = false, tried = {};
   function cloudLogin(pw) {
-    if (!pw || loggingIn || tried[pw]) return;
+    if (!pw) return Promise.resolve(false);
+    if (loggingIn) return Promise.resolve(false);
+    if (tried[pw]) return Promise.resolve(false);
     tried[pw] = 1; loggingIn = true;
-    fetch(SUPA + '/auth/v1/token?grant_type=password', {
+    return fetch(SUPA + '/auth/v1/token?grant_type=password', {
       method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: OWNER_EMAIL, password: pw })
     }).then(function (r) {
@@ -115,10 +117,12 @@
         var b = document.getElementById('cloudLogin'); if (b) b.remove();
         document.body.style.paddingTop = '';
         badge('مربوط بالسحابة ✓ أي تعديل هينشر على الموقع', true);
+        return true;
       });
     }).catch(function (e) {
       var err = document.getElementById('cloudErr'); if (err) err.textContent = e.message;
-    }).then(function () { loggingIn = false; });
+      return false;
+    }).then(function (ok) { loggingIn = false; return ok; });
   }
 
   function loginBar() {
@@ -140,11 +144,12 @@
   }
 
   /* لو المستخدم كتب الباسورد في خانة اللوحة نفسها، بنستخدمه للسحابة كمان من غير ما نطلب مرتين */
-  document.addEventListener('input', function (e) {
+  document.addEventListener('change', function (e) {
     var t = e.target;
     if (t && t.type === 'password' && t.value && t.value.length >= 4 && !token()) cloudLogin(t.value);
   }, true);
 
+  window.CLOUD = { has: function () { return !!token(); }, login: cloudLogin };
   if (!token()) loginBar();
   else badge('مربوط بالسحابة ✓', true);
 })();

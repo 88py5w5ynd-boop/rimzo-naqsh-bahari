@@ -22,7 +22,7 @@
 
   $('#loginBtn').addEventListener('click', function () {
     var v = $('#pw').value;
-    if (v === DATA.settings.adminPass) {
+    if (window.CLOUD && window.CLOUD.has()) {
       sessionStorage.setItem('naqsh_admin', '1');
       $('#pwErr').textContent = '';
       enter();
