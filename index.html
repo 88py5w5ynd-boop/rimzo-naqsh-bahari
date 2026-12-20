@@ -2,252 +2,383 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نُقش بحري — هدايا مخصصة بالاسم في إسكندرية</title>
-<meta name="description" content="مجات وبراويز وإطارات ودروع بحفر الأسماء. ورشة نُقش بحري في الأنفوشي، إسكندرية. اكتب الاسم وشوفه محفور، واطلب على واتساب.">
-<meta name="theme-color" content="#0c1315">
-<meta property="og:title" content="نُقش بحري — هدايا مخصصة بالاسم">
-<meta property="og:description" content="اسمك بيتحفر على مج أو برواز بإيد إسكندرانية. اطلب على واتساب.">
-<link rel="stylesheet" href="styles.css?v=7">
-<link rel="preload" href="assets/fonts/ArefRuqaa-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="نُقش بحري: ورشة في الأنفوشي بتحفر الأسماء بإيدها على مجات وبراويز وإطارات ودروع. اكتب الاسم وشوفه على المج قبل الحفر.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314171a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23c9a24a' font-family='serif'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Ruqaa';src:url('assets/fonts/ArefRuqaa-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-300-arabic.woff2') format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  --ink:#14171a; --ink2:#1d2226; --cream:#f3ede1; --paper:#fbf7ee; --brass:#c9a24a; --brass-2:#a9853a;
+  --rust:#8d4b32; --line:rgba(20,23,26,.16); --muted:#6b6660;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Ruqaa',serif;margin:0;line-height:1.35;font-weight:700}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+.mark{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.08em;color:var(--brass-2);font-weight:700}
+.mark::before{content:"";width:22px;height:1px;background:var(--brass)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--cream);border-bottom:1px solid rgba(201,162,74,.28)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Ruqaa';font-size:23px;color:var(--cream)}
+.brand span{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--brass);color:var(--brass);border-radius:3px;font-size:19px}
+.nav{margin-inline-start:auto;display:flex;gap:22px;font-size:15px;color:#d8d1c4}
+.nav a:hover{color:var(--brass)}
+.cta{background:var(--brass);color:#20180a;padding:10px 18px;border-radius:3px;font-size:14px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
+.cta:hover{background:var(--brass-2);color:#fff}
+@media(max-width:860px){.nav{display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:var(--cream);padding-block:clamp(30px,5vw,64px) clamp(38px,6vw,70px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,52px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(32px,6vw,58px);margin-top:14px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero p{color:#c9c2b6;max-width:44ch;margin:16px 0 24px;font-size:clamp(15px,2.4vw,18px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:3px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn--solid{background:var(--brass);color:#20180a}
+.btn--solid:hover{background:var(--brass-2);color:#fff}
+.btn--ghost{border-color:rgba(243,237,225,.4);color:var(--cream)}
+.btn--ghost:hover{background:rgba(243,237,225,.1)}
+.heroShot{position:relative}
+.heroShot img{width:100%;height:auto;border-radius:4px}
+.heroShot .badge{position:absolute;inset-inline-start:-10px;bottom:20px;background:var(--cream);color:var(--ink);padding:10px 16px;border-radius:3px;font-size:13px;font-weight:700;box-shadow:0 16px 30px -20px #000}
+
+/* preview */
+.prev{background:var(--paper);border-bottom:1px solid var(--line)}
+.prev .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center;padding-block:clamp(38px,6vw,70px)}
+@media(max-width:900px){.prev .wrap{grid-template-columns:1fr}}
+.prev h2{font-size:clamp(24px,4.4vw,38px);margin-top:12px}
+.prev p{color:var(--muted);margin:12px 0 0;max-width:44ch}
+.fieldline{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.fieldline input{flex:1;min-width:190px;font-family:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.fieldline input:focus{outline:2px solid var(--brass);outline-offset:1px}
+.mug{background:linear-gradient(180deg,#20262a,#141719);border-radius:6px;padding:20px;display:grid;place-items:center}
+.mug svg{width:100%;max-width:360px;height:auto}
+.mugNote{color:#a9a29a;font-size:13px;text-align:center;margin-top:8px}
+
+/* sections */
+section{padding-block:clamp(46px,7vw,84px)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
+.head h2{font-size:clamp(24px,4.4vw,40px)}
+.head p{margin:8px 0 0;color:var(--muted);max-width:48ch;font-size:15.5px}
+
+/* occasions strip */
+.occ{background:var(--brass);color:#20180a;padding-block:14px;overflow:hidden}
+.occ .row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;font-weight:700;font-size:15px}
+.occ .row span{display:flex;align-items:center;gap:9px}
+.occ .row span::before{content:"";width:5px;height:5px;background:#20180a;border-radius:50%;display:block}
+
+/* products */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.prod figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:#e3dccc}
+.prod figure img{width:100%;height:100%;object-fit:cover}
+.prod .body{padding:15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.prod h3{font-size:19px}
+.prod .spec{font-size:13.5px;color:var(--muted)}
+.prod .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:11px;border-top:1px solid var(--line)}
+.prod .price{font-weight:700;font-size:15px}
+.prod .ask{background:transparent;border:1px solid var(--brass-2);color:var(--brass-2);border-radius:3px;padding:7px 13px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.prod .ask:hover{background:var(--brass);color:#20180a;border-color:var(--brass)}
+
+/* steps */
+.steps{background:var(--ink);color:var(--cream)}
+.steps h2{color:#fff}
+.steps .head p{color:#bdb6aa}
+.steps .mark{color:var(--brass)}
+.steps .mark::before{background:var(--brass)}
+.steprow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(243,237,225,.18)}
+@media(max-width:900px){.steprow{grid-template-columns:1fr}}
+.step{padding:26px 22px;border-inline-end:1px solid rgba(243,237,225,.14)}
+.step:last-child{border:0}
+.step b{font-family:'Ruqaa';font-size:34px;color:var(--brass);display:block;line-height:1}
+.step h3{font-size:19px;color:#fff;margin:12px 0 6px}
+.step p{margin:0;color:#c2bbaf;font-size:15px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+@media(max-width:760px){.work{grid-template-columns:1fr}}
+.work figure{margin:0;border-radius:4px;overflow:hidden}
+.work img{width:100%;height:auto}
+
+/* faq */
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;color:var(--brass-2);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+
+/* order */
+.order{background:var(--paper);border-top:1px solid var(--line)}
+.order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:start}
+@media(max-width:900px){.order .wrap{grid-template-columns:1fr}}
+.order h2{font-size:clamp(24px,4.4vw,38px);margin-top:12px}
+.order p{color:var(--muted)}
+form{background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3vw,30px)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:700}
+.field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:3px;background:var(--paper);width:100%;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:540px){.two{grid-template-columns:1fr}}
+form button{width:100%;padding:15px;border:0;border-radius:3px;background:var(--ink);color:var(--cream);font-family:inherit;font-weight:700;font-size:16.5px;cursor:pointer;margin-top:6px}
+form button:hover{background:var(--ink2)}
+.done{display:none;text-align:center;padding:22px 6px}
+.done.on{display:block}
+.done b{display:block;font-family:'Ruqaa';font-size:22px;margin-bottom:8px}
+.done p{color:var(--muted);margin:0;font-size:15px}
+
+footer{background:var(--ink);color:#a9a29a;padding-block:34px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-family:'Ruqaa';font-size:19px}
+.demo{color:#7e786f;font-size:12.5px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media print{.reveal{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <a class="brand" href="#top" aria-label="نُقش بحري">
-      <span class="mark">ن</span>
-      <span>نُقش بحري<small>حَرفة إسكندرية</small></span>
-    </a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span>ن</span> نُقش بحري</a>
     <nav class="nav">
-      <a href="#shop">المنتجات</a>
+      <a href="#products">المنتجات</a>
       <a href="#how">إزاي بنشتغل</a>
       <a href="#occ">المناسبات</a>
       <a href="#faq">أسئلة</a>
     </nav>
-    <div class="hdr-act">
-      <button class="btn btn-ghost btn-sm cart-btn" id="cartBtn" aria-label="السلة">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.6 9H7.5L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
-        <span>السلة</span>
-        <span class="cart-count" id="cartCount" hidden>0</span>
-      </button>
-      <a class="btn btn-wa btn-sm" id="waTop" href="#" target="_blank" rel="noopener">واتساب</a>
-    </div>
+    <a class="cta" href="#order">اطلب اسمك</a>
   </div>
 </header>
 
-<main id="top">
-
-  <!-- ===== hero + 3D ===== -->
+<main>
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><i class="dot"></i> ورشة في الأنفوشي — إسكندرية</span>
-        <h1 class="display">اسمك <em>بيتحفر</em><br>ويقعد معاك</h1>
-        <p class="lede">مجات، براويز، إطارات ودروع بحفر الأسماء بإيدينا. اكتب الاسم تحت وشوفه على المج قبل ما تطلبه.</p>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="mark" style="color:var(--brass)">ورشة في الأنفوشي — إسكندرية</span>
+        <h1>اسمك <em>بيتحفر</em> ويقعد معاك.</h1>
+        <p>مجات، براويز، إطارات ودروع بحفر الأسماء بإيدينا. اكتب الاسم تحت وشوفه على المج قبل ما تطلبه.</p>
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="#preview">اكتب الاسم</a>
+          <a class="btn btn--ghost" href="#products">شوف الشغل</a>
+        </div>
+      </div>
+      <div class="heroShot reveal">
+        <img src="assets/img/nb-hero.webp" alt="مج أسود محفور عليه زخرفة عربية وبرواز خشب على ترابيزة داكنة" width="1121" height="1402" style="width:100%;height:auto" fetchpriority="high">
+        <span class="badge">حفر بإيد إسكندرانية</span>
+      </div>
+    </div>
+  </section>
 
-        <div class="engraver">
-          <label for="nameInput">اكتب الاسم اللي عايز تحفره</label>
-          <div class="engraver-row">
-            <input id="nameInput" type="text" inputmode="text" maxlength="18" placeholder="مثلاً: مريم" autocomplete="off">
-            <button class="btn btn-gold" id="engraveBtn" type="button">احفره</button>
+  <section class="prev" id="preview">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="mark">معاينة قبل الحفر</span>
+        <h2 style="margin-top:12px">اكتب الاسم، وشوفه محفور.</h2>
+        <p>المعاينة بالخط اللي بنحفر بيه. الاسم الطويل بيتصغّر عشان يبان زي ما هيطلع على الخامة، وبعدها بنبعتلك صورة الحفر الحقيقية على واتساب.</p>
+        <div class="fieldline">
+          <input id="nameInput" maxlength="18" placeholder="اكتب الاسم هنا" aria-label="الاسم اللي عايز تحفره">
+          <button class="btn btn--solid" id="nameGo" type="button">احفره</button>
+        </div>
+        <p style="font-size:14px">بالعربي أو الإنجليزي — التصميم بيتبعتلك للموافقة قبل ما نلمس الخامة.</p>
+      </div>
+      <div class="reveal">
+        <div class="mug">
+          <svg viewBox="0 0 360 300" role="img" aria-label="معاينة الاسم محفور على مج">
+            <defs>
+              <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2b3237"/><stop offset=".5" stop-color="#1b2024"/><stop offset="1" stop-color="#101315"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="176" cy="268" rx="112" ry="12" fill="#000" opacity=".45"/>
+            <path d="M236 92h20c24 0 40 17 40 40s-16 40-40 40h-20" fill="none" stroke="#3a4247" stroke-width="16" stroke-linecap="round"/>
+            <path d="M52 66h184v150a40 40 0 0 1-40 40H92a40 40 0 0 1-40-40z" fill="url(#nbg)" stroke="#4a5257" stroke-width="2"/>
+            <ellipse cx="144" cy="66" rx="92" ry="15" fill="#394146" stroke="#4a5257" stroke-width="2"/>
+            <text id="mugName" x="144" y="170" text-anchor="middle" font-size="40" fill="#e7cf95" font-family="Ruqaa,serif">اسمك</text>
+            <text x="144" y="202" text-anchor="middle" font-size="10" fill="#8b9298" letter-spacing="4">HAND ENGRAVED</text>
+          </svg>
+        </div>
+        <p class="mugNote">معاينة تقريبية على الشاشة — الشكل النهائي بنبعتلك صورته قبل الحفر.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="occ" id="occ">
+    <div class="wrap row">
+      <span>عيد ميلاد</span><span>خطوبة وجواز</span><span>تخرج</span><span>مولود جديد</span><span>عيد الأم</span><span>تكريم شغل</span><span>هدايا أصحاب</span><span>ذكرى سنوية</span>
+    </div>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="mark">المنتجات</span>
+          <h2 style="margin-top:12px">اللي بنحفره</h2>
+          <p>كل حاجة بنحفرها بعد ما تشوف التصميم. السعر النهائي على واتساب حسب الاسم والخامة، والأرقام اللي تحت للديمو.</p>
+        </div>
+      </div>
+      <div class="grid4">
+        <article class="prod reveal">
+          <figure><img src="assets/img/nb-p1.webp" alt="مج أسود بحفر زخرفي" loading="lazy" width="1200" height="1200"></figure>
+          <div class="body">
+            <h3>مج</h3>
+            <span class="spec">سيراميك ٣٣٠ مل · حفر على الوشين</span>
+            <div class="foot"><span class="price">من ٢٥٠ ج.م</span><button class="ask" data-item="مج">اطلب</button></div>
           </div>
-          <div class="hint">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg>
-            المشهد بيتحفر قدامك بالاسم اللي تكتبه — بالعربي أو الإنجليزي
+        </article>
+        <article class="prod reveal">
+          <figure><img src="assets/img/nb-p2.webp" alt="لوحة خشب بحفر يدوي" loading="lazy" width="1200" height="1200"></figure>
+          <div class="body">
+            <h3>لوحة خشب</h3>
+            <span class="spec">٢٠×٢٥ · خشب زان · حفر بارز</span>
+            <div class="foot"><span class="price">من ٤٥٠ ج.م</span><button class="ask" data-item="لوحة خشب">اطلب</button></div>
+          </div>
+        </article>
+        <article class="prod reveal">
+          <figure><img src="assets/img/nb-p3.webp" alt="درع نحاسي بحفر زخرفي" loading="lazy" width="1200" height="1200"></figure>
+          <div class="body">
+            <h3>درع</h3>
+            <span class="spec">نحاس · قاعدة خشب · للتكريم</span>
+            <div class="foot"><span class="price">من ٧٥٠ ج.م</span><button class="ask" data-item="درع">اطلب</button></div>
+          </div>
+        </article>
+        <article class="prod reveal">
+          <figure><img src="assets/img/nb-work.webp" alt="حفر على لوح نحاسي في الورشة" loading="lazy" width="1600" height="1067"></figure>
+          <div class="body">
+            <h3>إطار أو برواز</h3>
+            <span class="spec">١٥×٢٠ أو ٢٠×٢٥ · حفر الاسم والتاريخ</span>
+            <div class="foot"><span class="price">من ٤٠٠ ج.م</span><button class="ask" data-item="إطار أو برواز">اطلب</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="mark">الخطوات</span>
+          <h2 style="margin-top:12px">إزاي الطلب بيمشي</h2>
+          <p>مفيش حفر قبل الموافقة على التصميم.</p>
+        </div>
+      </div>
+      <div class="steprow">
+        <div class="step reveal"><b>١</b><h3>كلّمنا على واتساب</h3><p>ابعت الاسم والمناسبة، وقولنا تحفر على إيه: مج، برواز، إطار أو درع.</p></div>
+        <div class="step reveal"><b>٢</b><h3>نبعتلك التصميم</h3><p>بنبعتلك صورة الحفر على واتساب قبل ما نلمس الخامة، ونعدّل لحد ما يعجبك.</p></div>
+        <div class="step reveal"><b>٣</b><h3>بنحفر ونسلّم</h3><p>الحفر بياخد يومين لثلاثة. تستلم من الورشة في الأنفوشي أو نوصّلك في إسكندرية.</p></div>
+      </div>
+      <div class="work">
+        <figure class="reveal"><img src="assets/img/nb-work.webp" alt="إيد بتحفر على لوح نحاسي" loading="lazy" width="1600" height="1067"></figure>
+        <figure class="reveal"><img src="assets/img/nb-p2.webp" alt="لوحة خشب بحفر يدوي" loading="lazy" width="1200" height="1200"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="mark">أسئلة</span>
+          <h2 style="margin-top:12px">اللي بيتسأل كتير</h2>
+        </div>
+      </div>
+      <div class="faq reveal">
+        <details open><summary>بتاخدوا وقت قد إيه؟</summary><p>يومين لثلاثة أيام عمل في العادي. الاسم الطويل أو الطقم الكبير بياخد وقت أطول، وبنقولك الميعاد على واتساب قبل ما تدفع.</p></details>
+        <details><summary>أقدر أشوف التصميم قبل الحفر؟</summary><p>أيوه. بنبعتلك صورة الحفر على واتساب الأول، وتعدّل الاسم أو الخط لحد ما ترضى، وبعدها بس بنبدأ.</p></details>
+        <details><summary>بتوصلوا بره إسكندرية؟</summary><p>بنشحن لكل المحافظات خلال ٣–٥ أيام عمل، وبنبعت رقم تتبع على واتساب.</p></details>
+        <details><summary>الحفر بيفضل مع الاستخدام؟</summary><p>الحفر على السيراميك والمعادن مش بيتأثر بالغسيل. بننصح بغسل المج بالماء والصابون العادي مش السلك.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="mark">الطلب</span>
+        <h2 style="margin-top:12px">ابعت الاسم وإحنا نجهّزه.</h2>
+        <p>املا الفورم، وهنرد عليك على واتساب بنفس اليوم بالتصميم والسعر. الدفع عند الاستلام جوه إسكندرية.</p>
+      </div>
+      <form id="orderForm" novalidate class="reveal">
+        <div class="field"><label for="f-name">الاسم</label><input id="f-name" required placeholder="اسمك"></div>
+        <div class="two">
+          <div class="field"><label for="f-phone">الموبايل (واتساب)</label><input id="f-phone" inputmode="tel" required placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label for="f-item">المنتج</label>
+            <select id="f-item">
+              <option>مج — من ٢٥٠ ج.م</option>
+              <option>لوحة خشب — من ٤٥٠ ج.م</option>
+              <option>درع — من ٧٥٠ ج.م</option>
+              <option>إطار أو برواز — من ٤٠٠ ج.م</option>
+              <option>لسه مش قررت</option>
+            </select>
           </div>
         </div>
-
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="#shop">اتفرج على الشغل</a>
-          <a class="btn btn-ghost" id="waHero" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
-        </div>
-
-        <div class="hero-facts">
-          <span>حفر <b>بإيد إسكندرانية</b></span>
-          <span>معاينة <b>قبل الحفر</b></span>
-          <span>توصيل <b>داخل إسكندرية</b></span>
-        </div>
-      </div>
-
-      <div class="stage" id="stage">
-        <canvas id="gl"></canvas>
-        <div class="stage-tag"><i></i> مج بيتحفر دلوقتي</div>
-        <div class="stage-fallback" id="fallback">
-          <div>
-            <svg viewBox="0 0 300 260" role="img" aria-label="مج بحفر الاسم">
-              <defs>
-                <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f6efdf"/><stop offset=".55" stop-color="#e2d6bf"/><stop offset="1" stop-color="#c9bda5"/>
-                </linearGradient>
-                <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <ellipse cx="150" cy="232" rx="96" ry="16" fill="url(#sh)"/>
-              <path d="M208 96h26a26 26 0 0 1 0 52h-26" fill="none" stroke="#d8ccb6" stroke-width="14" stroke-linecap="round"/>
-              <path d="M92 74h116v118a20 20 0 0 1-20 20h-76a20 20 0 0 1-20-20Z" fill="url(#mg)"/>
-              <ellipse cx="150" cy="74" rx="58" ry="13" fill="#fbf6ea"/>
-              <ellipse cx="150" cy="74" rx="49" ry="9.5" fill="#8d7f66" opacity=".55"/>
-              <text id="fbName" x="150" y="158" text-anchor="middle" font-family="Aref, serif" font-size="34" fill="#8a6f38" opacity=".95">مريم</text>
-            </svg>
-            <div class="fb-note">نسخة ثابتة من المشهد (المتصفح مش شغال عليه WebGL)</div>
-          </div>
-        </div>
-        <div class="stage-cap">اسحب بإيدك تلف المج — <b>الاسم محفور عليه فعلاً</b></div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ===== shop ===== -->
-  <section class="sec" id="shop">
-    <div class="wrap">
-      <div class="sec-hd">
-        <div>
-          <span class="kicker">المنتجات</span>
-          <h2 class="display">اللي بنحفره</h2>
-        </div>
-        <p class="sub">كل حاجة بنحفرها بعد ما تشوف التصميم. السعر على واتساب حسب الاسم والخامة — الأرقام اللي تحت للديمو.</p>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ===== how ===== -->
-  <section class="sec" id="how">
-    <div class="wrap">
-      <div class="sec-hd">
-        <div>
-          <span class="kicker">الخطوات</span>
-          <h2 class="display">إزاي الطلب بيمشي</h2>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="n">١</div>
-          <h3>كلّمنا على واتساب</h3>
-          <p>ابعت الاسم والمناسبة، وقولنا تحفر على إيه: مج، برواز، إطار أو درع.</p>
-        </div>
-        <div class="step">
-          <div class="n">٢</div>
-          <h3>نبعتلك التصميم</h3>
-          <p>بنبعتلك صورة الحفر على واتساب قبل ما نلمس الخامة، ونعدّل لحد ما يعجبك.</p>
-        </div>
-        <div class="step">
-          <div class="n">٣</div>
-          <h3>بنحفر ونسلّم</h3>
-          <p>الحفر بياخد يومين لثلاثة. تستلم من الورشة في الأنفوشي أو نوصّلك في إسكندرية.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== occasions ===== -->
-  <section class="sec" id="occ">
-    <div class="wrap">
-      <div class="sec-hd">
-        <div>
-          <span class="kicker">المناسبات</span>
-          <h2 class="display">بنحفر لمين؟</h2>
-        </div>
-        <p class="sub">لو الاسم طويل أو فيه تاريخ أو جملة صغيرة، ابعتها على واتساب ونشوفها معاك.</p>
-      </div>
-      <div class="occ">
-        <span>عيد ميلاد</span><span>خطوبة وجواز</span><span>تخرج</span><span>مولود جديد</span>
-        <span>عيد الأم</span><span>تكريم شغل</span><span>هدايا أصحاب</span><span>ذكرى سنوية</span>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ===== faq ===== -->
-  <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-hd">
-        <div>
-          <span class="kicker">أسئلة</span>
-          <h2 class="display">اللي بيتسأل كتير</h2>
-        </div>
-      </div>
-      <div class="faq">
-        <details open>
-          <summary>بتاخدوا وقت قد إيه؟</summary>
-          <p>يومين لثلاثة أيام عمل في العادي. الاسم الطويل أو الطقم الكبير بياخد وقت أطول، وبنقولك الميعاد على واتساب قبل ما تدفع.</p>
-        </details>
-        <details>
-          <summary>أقدر أشوف التصميم قبل الحفر؟</summary>
-          <p>أيوه. بنبعتلك صورة الحفر على واتساب الأول، وتعدّل الاسم أو الخط لحد ما ترضى، وبعدها بس بنبدأ.</p>
-        </details>
-        <details>
-          <summary>بتوصلوا بره إسكندرية؟</summary>
-          <p>بنشحن لكل المحافظات. التوصيل داخل إسكندرية بنظبطه على واتساب حسب المنطقة.</p>
-        </details>
-        <details>
-          <summary>الاسم بالإنجليزي؟</summary>
-          <p>بنحفر عربي وإنجليزي، وبنعمل خطوط مختلفة للاسم الواحد لحد ما نلاقي الأنسب.</p>
-        </details>
-        <details>
-          <summary>الأسعار إيه؟</summary>
-          <p>السعر بيتحدد حسب الخامة وطول الاسم، فبنبعتهولك على واتساب بعد ما تشوف التصميم. مفيش أسعار ثابتة على الموقع.</p>
-        </details>
-      </div>
+        <div class="field"><label for="f-engrave">الاسم اللي هيتحفر</label><input id="f-engrave" maxlength="18" placeholder="مثال: مريم"></div>
+        <div class="field"><label for="f-note">المناسبة أو ملاحظة (اختياري)</label><textarea id="f-note" rows="3" placeholder="تخرج، عيد ميلاد، تكريم شغل..."></textarea></div>
+        <button type="submit">ابعت الطلب</button>
+        <div class="done" id="done" role="status" aria-live="polite"><b>وصلنا طلبك</b><p id="doneText"></p></div>
+      </form>
     </div>
   </section>
 </main>
 
-<footer class="ftr">
+<footer>
   <div class="wrap">
-    <div class="ftr-grid">
-      <div>
-        <div class="brand"><span class="mark">ن</span><span>نُقش بحري<small>حَرفة إسكندرية</small></span></div>
-        <p id="ftrTag">حَرفة إسكندرية بالاسم — بنحفر الأسماء على حاجات تفضل معاك.</p>
-        <p id="ftrDeliver">استلام من الورشة أو توصيل داخل إسكندرية، وشحن لكل المحافظات.</p>
-      </div>
-      <div>
-        <h4>الورشة</h4>
-        <p id="ftrAddress">ورشة نُقش بحري — الأنفوشي، إسكندرية</p>
-        <p id="ftrHours">كل يوم من ١١ الصبح لـ ٩ بالليل</p>
-      </div>
-      <div>
-        <h4>كلّمنا</h4>
-        <a id="ftrPhone" href="tel:01000000000">0100 0000 0000</a>
-        <a id="ftrWa" href="#" target="_blank" rel="noopener">واتساب الورشة</a>
-        <a href="#shop">المنتجات</a>
-      </div>
-    </div>
-    <div class="copy">
-      <span>© <span id="yr">2026</span> نُقش بحري — موقع ديمو للعرض.</span>
-      <a href="admin.html" style="font-size:11.5px;color:#5d574e">لوحة إدارة المحل</a>
-    </div>
+    <div><b>نُقش بحري</b><br>حَرفة إسكندرية — ورشة الأنفوشي</div>
+    <div>حفر أسماء · توصيل داخل إسكندرية وشحن للمحافظات<br><span class="demo">موقع ديمو — الأسعار والبيانات تجريبية للعرض.</span></div>
   </div>
 </footer>
 
-<!-- ===== cart ===== -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="السلة">
-  <div class="drawer-hd">
-    <h3>السلة</h3>
-    <button class="icon-btn" id="closeCart" aria-label="قفل">✕</button>
-  </div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-ft" id="cartFoot"></div>
-</aside>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 
-<div class="mbar">
-  <a class="btn btn-ghost" href="#shop">المنتجات</a>
-  <button class="btn btn-gold" id="mCart">السلة <span id="mCount"></span></button>
-</div>
-<div class="toast" id="toast"><div></div></div>
+  var input=document.getElementById('nameInput'), mug=document.getElementById('mugName');
+  function paint(){
+    var v=(input.value||'').trim();
+    mug.textContent=v||'اسمك';
+    var size=v.length>10?Math.max(16,40-(v.length-10)*2.6):40;
+    mug.setAttribute('font-size',size.toFixed(1));
+  }
+  input.addEventListener('input',paint);
+  document.getElementById('nameGo').addEventListener('click',function(){
+    paint();
+    var v=input.value.trim(); if(v){document.getElementById('f-engrave').value=v;}
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  });
 
-<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message||e.error))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('rej:'+String(e.reason&&e.reason.message||e.reason))});</script>
-<script src="cloud.js?v=4"></script>
-<script src="store.js?v=8"></script>
-<script type="module" src="app.js?v=7"></script>
+  var sel=document.getElementById('f-item');
+  document.querySelectorAll('.ask').forEach(function(b){
+    b.addEventListener('click',function(){
+      var w=b.getAttribute('data-item');
+      Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(w)===0){sel.selectedIndex=o.index;}});
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+      document.getElementById('f-name').focus({preventScroll:true});
+    });
+  });
+
+  var f=document.getElementById('orderForm');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var n=document.getElementById('f-name').value.trim(), p=document.getElementById('f-phone').value.trim();
+    var e=document.getElementById('f-engrave').value.trim();
+    if(!n||p.replace(/\D/g,'').length<8){(!n?document.getElementById('f-name'):document.getElementById('f-phone')).focus();return;}
+    document.getElementById('doneText').textContent='شكرًا '+n+'، طلبك ('+sel.value+(e?' — حفر: '+e:'')+') اتسجل. هنبعتلك التصميم على واتساب '+p+' قبل الحفر.';
+    document.getElementById('done').classList.add('on');
+    f.querySelectorAll('.field,button[type=submit]').forEach(function(el){el.style.display='none';});
+  });
+})();
+</script>
 </body>
 </html>
