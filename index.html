@@ -3,370 +3,367 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نُقش بحري — هدايا مخصصة بالاسم في إسكندرية</title>
-<meta name="description" content="نُقش بحري: ورشة في الأنفوشي بتحفر الأسماء بإيدها على مجات وبراويز وإطارات ودروع. اكتب الاسم وشوفه على المج قبل الحفر.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314171a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23c9a24a' font-family='serif'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<title>نُقش بحري — ورشة نقش الأسماء · الأنفوشي، إسكندرية</title>
+<meta name="description" content="نُقش بحري: ورشة نقش أسماء على المجات والبراويز والدروع. شوف اسمك على القطعة قبل ما تتحفر — معاينة مباشرة وتصميم قبل التنفيذ.">
+<meta name="theme-color" content="#e8dcc6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232a211a'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23c9a961' font-family='serif'%3E%D9%86%3C/text%3E%3C/svg%3E">
 <style>
-@font-face{font-family:'Ruqaa';src:url('assets/fonts/ArefRuqaa-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-300-arabic.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Ruq';src:url('assets/fonts/ArefRuqaa-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{
-  --ink:#14171a; --ink2:#1d2226; --cream:#f3ede1; --paper:#fbf7ee; --brass:#c9a24a; --brass-2:#a9853a;
-  --rust:#8d4b32; --line:rgba(20,23,26,.16); --muted:#6b6660;
+  --kraft:#e8dcc6; --kraft-2:#dccfb4; --paper:#f6efe1; --ink:#2a211a; --gold:#a8863f; --gold-2:#c9a961;
+  --muted:#6f6252; --line:rgba(42,33,26,.18);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:'Ruqaa',serif;margin:0;line-height:1.35;font-weight:700}
-img{max-width:100%;display:block}
+body{margin:0;background:var(--kraft);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(42,33,26,.05) 1px,transparent 1px);background-size:5px 5px}
+h1,h2,h3{font-family:'Cairo',system-ui,sans-serif;margin:0;line-height:1.22;font-weight:700;letter-spacing:-.01em}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
-.mark{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.08em;color:var(--brass-2);font-weight:700}
-.mark::before{content:"";width:22px;height:1px;background:var(--brass)}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.kick::before{content:"";width:24px;height:1px;background:var(--gold)}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--cream);border-bottom:1px solid rgba(201,162,74,.28)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:70px}
-.brand{display:flex;align-items:center;gap:11px;font-family:'Ruqaa';font-size:23px;color:var(--cream)}
-.brand span{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--brass);color:var(--brass);border-radius:3px;font-size:19px}
-.nav{margin-inline-start:auto;display:flex;gap:22px;font-size:15px;color:#d8d1c4}
-.nav a:hover{color:var(--brass)}
-.cta{background:var(--brass);color:#20180a;padding:10px 18px;border-radius:3px;font-size:14px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
-.cta:hover{background:var(--brass-2);color:#fff}
-@media(max-width:860px){.nav{display:none}}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(232,220,198,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr__in{display:flex;align-items:center;gap:20px;height:70px;width:min(1200px,100% - 40px);margin-inline:auto}
+.logo{font-family:'Ruq';font-size:24px}
+.nav{margin-inline-start:auto;display:flex;gap:24px;font-size:14.5px;color:#4d4237}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn--gold:hover{background:#8f7033;border-color:#8f7033;color:#fff}
+@media(max-width:900px){.nav{display:none}}
 
 /* hero */
-.hero{background:var(--ink);color:var(--cream);padding-block:clamp(30px,5vw,64px) clamp(38px,6vw,70px)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,52px);align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(32px,6vw,58px);margin-top:14px;color:#fff}
-.hero h1 em{font-style:normal;color:var(--brass)}
-.hero p{color:#c9c2b6;max-width:44ch;margin:16px 0 24px;font-size:clamp(15px,2.4vw,18px)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:3px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn--solid{background:var(--brass);color:#20180a}
-.btn--solid:hover{background:var(--brass-2);color:#fff}
-.btn--ghost{border-color:rgba(243,237,225,.4);color:var(--cream)}
-.btn--ghost:hover{background:rgba(243,237,225,.1)}
-.heroShot{position:relative}
-.heroShot img{width:100%;height:auto;border-radius:4px}
-.heroShot .badge{position:absolute;inset-inline-start:-10px;bottom:20px;background:var(--cream);color:var(--ink);padding:10px 16px;border-radius:3px;font-size:13px;font-weight:700;box-shadow:0 16px 30px -20px #000}
+.hero{padding-block:clamp(34px,6vw,70px) clamp(30px,5vw,60px)}
+.hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:900px){.hero__grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,6.6vw,74px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#4d4237;max-width:44ch;margin:18px 0 26px;font-size:clamp(15px,2.3vw,18px)}
+.hero__row{display:flex;gap:10px;flex-wrap:wrap}
+.hero__shot{position:relative;background:var(--kraft-2);border:1px solid var(--line);padding:10px}
+.hero__shot img{width:100%;height:auto}
+.hero__stamp{position:absolute;inset-block-end:-14px;inset-inline-start:-10px;background:var(--ink);color:var(--paper);font-size:11.5px;letter-spacing:.16em;padding:9px 14px}
 
-/* preview */
-.prev{background:var(--paper);border-bottom:1px solid var(--line)}
-.prev .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center;padding-block:clamp(38px,6vw,70px)}
-@media(max-width:900px){.prev .wrap{grid-template-columns:1fr}}
-.prev h2{font-size:clamp(24px,4.4vw,38px);margin-top:12px}
-.prev p{color:var(--muted);margin:12px 0 0;max-width:44ch}
-.fieldline{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.fieldline input{flex:1;min-width:190px;font-family:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:3px;background:#fff}
-.fieldline input:focus{outline:2px solid var(--brass);outline-offset:1px}
-.mug{background:linear-gradient(180deg,#20262a,#141719);border-radius:6px;padding:20px;display:grid;place-items:center}
-.mug svg{width:100%;max-width:360px;height:auto}
-.mugNote{color:#a9a29a;font-size:13px;text-align:center;margin-top:8px}
+/* engraver */
+.eng{padding-block:clamp(50px,8vw,100px);background:var(--paper);border-block:1px solid var(--line)}
+.eng__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:900px){.eng__grid{grid-template-columns:1fr}}
+.eng h2{font-size:clamp(26px,4.6vw,46px);margin-top:12px}
+.eng p{color:var(--muted);max-width:44ch}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.pick button{border:1px solid var(--line);background:transparent;font-family:inherit;font-size:14px;padding:9px 16px;cursor:pointer;color:#4d4237}
+.pick button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.enginput{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.enginput input{flex:1;min-width:180px;font-family:inherit;font-size:16px;padding:12px 13px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.enginput input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{font-size:13px;color:var(--muted)}
+.stage{background:var(--kraft);border:1px solid var(--line);padding:20px;display:grid;place-items:center;position:relative}
+.stage svg{width:100%;max-width:400px;height:auto}
+.stage__tag{position:absolute;top:12px;inset-inline-start:12px;font-size:10.5px;letter-spacing:.2em;color:var(--muted)}
+.stage__note{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
 
-/* sections */
-section{padding-block:clamp(46px,7vw,84px)}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
-.head h2{font-size:clamp(24px,4.4vw,40px)}
-.head p{margin:8px 0 0;color:var(--muted);max-width:48ch;font-size:15.5px}
+/* services */
+.svc{padding-block:clamp(50px,8vw,100px)}
+.svc__head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+@media(max-width:840px){.svc__head{grid-template-columns:1fr}}
+.svc__head h2{font-size:clamp(28px,5vw,54px)}
+.svc__head p{margin:0;color:var(--muted);font-size:15.5px;max-width:46ch}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px)}
+@media(max-width:980px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}}
+.scard{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.scard figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:var(--kraft-2)}
+.scard img{width:100%;height:100%;object-fit:cover}
+.scard .b{padding:16px}
+.scard h3{font-size:18px}
+.scard p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.scard .l{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px}
+.scard .l b{color:var(--gold)}
+.scard .l button{background:none;border:0;font-family:inherit;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;text-decoration:underline}
 
-/* occasions strip */
-.occ{background:var(--brass);color:#20180a;padding-block:14px;overflow:hidden}
-.occ .row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;font-weight:700;font-size:15px}
-.occ .row span{display:flex;align-items:center;gap:9px}
-.occ .row span::before{content:"";width:5px;height:5px;background:#20180a;border-radius:50%;display:block}
-
-/* products */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
-.prod{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
-.prod figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:#e3dccc}
-.prod figure img{width:100%;height:100%;object-fit:cover}
-.prod .body{padding:15px;display:flex;flex-direction:column;gap:5px;flex:1}
-.prod h3{font-size:19px}
-.prod .spec{font-size:13.5px;color:var(--muted)}
-.prod .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:11px;border-top:1px solid var(--line)}
-.prod .price{font-weight:700;font-size:15px}
-.prod .ask{background:transparent;border:1px solid var(--brass-2);color:var(--brass-2);border-radius:3px;padding:7px 13px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
-.prod .ask:hover{background:var(--brass);color:#20180a;border-color:var(--brass)}
-
-/* steps */
-.steps{background:var(--ink);color:var(--cream)}
-.steps h2{color:#fff}
-.steps .head p{color:#bdb6aa}
-.steps .mark{color:var(--brass)}
-.steps .mark::before{background:var(--brass)}
-.steprow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(243,237,225,.18)}
-@media(max-width:900px){.steprow{grid-template-columns:1fr}}
-.step{padding:26px 22px;border-inline-end:1px solid rgba(243,237,225,.14)}
-.step:last-child{border:0}
-.step b{font-family:'Ruqaa';font-size:34px;color:var(--brass);display:block;line-height:1}
-.step h3{font-size:19px;color:#fff;margin:12px 0 6px}
-.step p{margin:0;color:#c2bbaf;font-size:15px}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-@media(max-width:760px){.work{grid-template-columns:1fr}}
-.work figure{margin:0;border-radius:4px;overflow:hidden}
-.work img{width:100%;height:auto}
-
-/* faq */
-.faq details{background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:16px 18px}
-.faq summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:left;color:var(--brass-2);font-weight:700}
-.faq details[open] summary::after{content:"–"}
-.faq p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+/* how */
+.how{background:var(--ink);color:var(--paper);padding-block:clamp(50px,8vw,100px)}
+.how .kick{color:var(--gold-2)}
+.how h2{font-size:clamp(28px,5vw,54px);color:#fff}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,36px);margin-top:clamp(24px,4vw,44px)}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+.hitem figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#3a2f26}
+.hitem img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.hitem b{display:block;font-size:11px;letter-spacing:.22em;color:var(--gold-2);margin:16px 0 8px}
+.hitem h3{font-size:20px;color:#fff;margin-bottom:6px}
+.hitem p{margin:0;color:#c3b6a5;font-size:14.5px}
 
 /* order */
-.order{background:var(--paper);border-top:1px solid var(--line)}
-.order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:start}
-@media(max-width:900px){.order .wrap{grid-template-columns:1fr}}
-.order h2{font-size:clamp(24px,4.4vw,38px);margin-top:12px}
+.order{padding-block:clamp(50px,8vw,100px)}
+.order__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:900px){.order__grid{grid-template-columns:1fr}}
+.order h2{font-size:clamp(26px,4.6vw,48px);margin-top:12px}
 .order p{color:var(--muted)}
-form{background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3vw,30px)}
+form{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
 .field{display:grid;gap:6px;margin-bottom:14px}
-.field label{font-size:14px;font-weight:700}
-.field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:3px;background:var(--paper);width:100%;color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
+.field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:12px;border:1px solid var(--line);background:#fff;width:100%;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:540px){.two{grid-template-columns:1fr}}
-form button{width:100%;padding:15px;border:0;border-radius:3px;background:var(--ink);color:var(--cream);font-family:inherit;font-weight:700;font-size:16.5px;cursor:pointer;margin-top:6px}
-form button:hover{background:var(--ink2)}
-.done{display:none;text-align:center;padding:22px 6px}
+form button{width:100%;height:50px;border:0;background:var(--ink);color:var(--paper);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+form button:hover{background:#3d3126}
+.done{display:none;padding:16px 2px}
 .done.on{display:block}
-.done b{display:block;font-family:'Ruqaa';font-size:22px;margin-bottom:8px}
-.done p{color:var(--muted);margin:0;font-size:15px}
+.done b{display:block;font-size:19px;margin-bottom:6px}
+.done p{margin:0;color:var(--muted);font-size:14.5px}
 
-footer{background:var(--ink);color:#a9a29a;padding-block:34px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-footer b{color:#fff;font-family:'Ruqaa';font-size:19px}
-.demo{color:#7e786f;font-size:12.5px}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-@media print{.reveal{opacity:1!important;transform:none!important}}
+footer{background:var(--ink);color:#b7a999;padding-block:32px;font-size:13px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer b{font-family:'Ruq';font-size:19px;color:#fff}
+.demo{font-size:11.5px;color:#8b7d6d}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media print{.rv{opacity:1!important;transform:none!important}.hdr{position:static}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span>ن</span> نُقش بحري</a>
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="logo" href="#top">نُقش بحري</a>
     <nav class="nav">
-      <a href="#products">المنتجات</a>
-      <a href="#how">إزاي بنشتغل</a>
-      <a href="#occ">المناسبات</a>
-      <a href="#faq">أسئلة</a>
+      <a href="#engraver">جرّب اسمك</a>
+      <a href="#svc">القطع</a>
+      <a href="#how">إزاي بيتعمل</a>
+      <a href="#order">اطلب</a>
     </nav>
-    <a class="cta" href="#order">اطلب اسمك</a>
+    <a class="btn btn--gold" href="#engraver">اكتب اسمك</a>
   </div>
 </header>
 
-<main>
+<main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="reveal">
-        <span class="mark" style="color:var(--brass)">ورشة في الأنفوشي — إسكندرية</span>
-        <h1>اسمك <em>بيتحفر</em> ويقعد معاك.</h1>
-        <p>مجات، براويز، إطارات ودروع بحفر الأسماء بإيدينا. اكتب الاسم تحت وشوفه على المج قبل ما تطلبه.</p>
-        <div class="hero-actions">
-          <a class="btn btn--solid" href="#preview">اكتب الاسم</a>
-          <a class="btn btn--ghost" href="#products">شوف الشغل</a>
+      <div class="hero__grid">
+        <div class="rv">
+          <span class="kick">ورشة الأنفوشي · إسكندرية</span>
+          <h1>الاسم بيتحفر<br>ويفضل <em>سنين</em>.</h1>
+          <p>نقش أسماء على المجات والبراويز والدروع بإيد واحدة. بتحس بالخط قبل ما يتحفر — وبنبعتلك صورة القطعة الحقيقية قبل التسليم.</p>
+          <div class="hero__row">
+            <a class="btn btn--gold" href="#engraver">جرّب اسمك</a>
+            <a class="btn" href="#svc">شوف القطع</a>
+          </div>
         </div>
-      </div>
-      <div class="heroShot reveal">
-        <img src="assets/img/nb-hero.webp" alt="مج أسود محفور عليه زخرفة عربية وبرواز خشب على ترابيزة داكنة" width="1121" height="1402" style="width:100%;height:auto" fetchpriority="high">
-        <span class="badge">حفر بإيد إسكندرانية</span>
+        <div class="hero__shot rv">
+          <img src="assets/img/nb-hero.webp" alt="مج أسود وبرواز خشب ولوح نحاسي منقوش" width="1000" height="1250" style="width:100%;height:auto" fetchpriority="high">
+          <span class="hero__stamp">نقش بإيد · من ٢٠١٩</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="prev" id="preview">
+  <section class="eng" id="engraver">
     <div class="wrap">
-      <div class="reveal">
-        <span class="mark">معاينة قبل الحفر</span>
-        <h2 style="margin-top:12px">اكتب الاسم، وشوفه محفور.</h2>
-        <p>المعاينة بالخط اللي بنحفر بيه. الاسم الطويل بيتصغّر عشان يبان زي ما هيطلع على الخامة، وبعدها بنبعتلك صورة الحفر الحقيقية على واتساب.</p>
-        <div class="fieldline">
-          <input id="nameInput" maxlength="18" placeholder="اكتب الاسم هنا" aria-label="الاسم اللي عايز تحفره">
-          <button class="btn btn--solid" id="nameGo" type="button">احفره</button>
+      <div class="eng__grid">
+        <div class="rv">
+          <span class="kick">معاينة مباشرة</span>
+          <h2>شوف اسمك على القطعة.</h2>
+          <p>اختار القطعة، اكتب الاسم، وشوفه في مكانه بالظبط. المعاينة دي بالخط اللي بنحفر بيه — والقطعة الحقيقية بنبعتلك صورتها قبل التسليم.</p>
+          <div class="pick" id="pick">
+            <button class="on" data-shape="mug">مج</button>
+            <button data-shape="plaque">لوح خشب</button>
+            <button data-shape="plate">درع</button>
+          </div>
+          <div class="enginput">
+            <input id="nameInput" maxlength="16" placeholder="اكتب الاسم هنا" aria-label="الاسم">
+            <button class="btn" id="goBtn" type="button">ثبّته</button>
+          </div>
+          <p class="hint">بالعربي أو الإنجليزي · الاسم الطويل بيتصغّر تلقائي عشان يبان زي الحفر الحقيقي.</p>
         </div>
-        <p style="font-size:14px">بالعربي أو الإنجليزي — التصميم بيتبعتلك للموافقة قبل ما نلمس الخامة.</p>
-      </div>
-      <div class="reveal">
-        <div class="mug">
-          <svg viewBox="0 0 360 300" role="img" aria-label="معاينة الاسم محفور على مج">
-            <defs>
-              <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2b3237"/><stop offset=".5" stop-color="#1b2024"/><stop offset="1" stop-color="#101315"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="176" cy="268" rx="112" ry="12" fill="#000" opacity=".45"/>
-            <path d="M236 92h20c24 0 40 17 40 40s-16 40-40 40h-20" fill="none" stroke="#3a4247" stroke-width="16" stroke-linecap="round"/>
-            <path d="M52 66h184v150a40 40 0 0 1-40 40H92a40 40 0 0 1-40-40z" fill="url(#nbg)" stroke="#4a5257" stroke-width="2"/>
-            <ellipse cx="144" cy="66" rx="92" ry="15" fill="#394146" stroke="#4a5257" stroke-width="2"/>
-            <text id="mugName" x="144" y="170" text-anchor="middle" font-size="40" fill="#e7cf95" font-family="Ruqaa,serif">اسمك</text>
-            <text x="144" y="202" text-anchor="middle" font-size="10" fill="#8b9298" letter-spacing="4">HAND ENGRAVED</text>
-          </svg>
+        <div class="rv">
+          <div class="stage">
+            <span class="stage__tag" id="stageTag">مج سيراميك · ٣٣٠ مل</span>
+            <svg id="stageSvg" viewBox="0 0 360 300" role="img" aria-label="معاينة النقش">
+              <defs>
+                <linearGradient id="g-mug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f2a24"/><stop offset="1" stop-color="#171412"/></linearGradient>
+                <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a44"/><stop offset="1" stop-color="#5d452c"/></linearGradient>
+                <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b978"/><stop offset=".5" stop-color="#b99248"/><stop offset="1" stop-color="#8f6f31"/></linearGradient>
+              </defs>
+              <g id="artMug">
+                <ellipse cx="176" cy="268" rx="112" ry="12" fill="#000" opacity=".14"/>
+                <path d="M236 92h20c24 0 40 17 40 40s-16 40-40 40h-20" fill="none" stroke="#3b332b" stroke-width="16" stroke-linecap="round"/>
+                <path d="M52 66h184v150a40 40 0 0 1-40 40H92a40 40 0 0 1-40-40z" fill="url(#g-mug)" stroke="#4a4038" stroke-width="2"/>
+                <ellipse cx="144" cy="66" rx="92" ry="15" fill="#413a32" stroke="#4a4038" stroke-width="2"/>
+                <text id="engName" x="144" y="170" text-anchor="middle" font-size="40" fill="#e6c98f" font-family="Ruq,serif">اسمك</text>
+                <text x="144" y="202" text-anchor="middle" font-size="9.5" fill="#8a7f72" letter-spacing="4">HAND ENGRAVED</text>
+              </g>
+              <g id="artPlaque" style="display:none">
+                <rect x="44" y="70" width="272" height="160" fill="url(#g-wood)" stroke="#4a3a26" stroke-width="2"/>
+                <rect x="58" y="84" width="244" height="132" fill="none" stroke="#d8b978" stroke-width="1.4" opacity=".75"/>
+                <text id="engName2" x="180" y="158" text-anchor="middle" font-size="34" fill="#f0dcb2" font-family="Ruq,serif">اسمك</text>
+                <text x="180" y="192" text-anchor="middle" font-size="9" fill="#c9a961" letter-spacing="4">N A Q S H</text>
+              </g>
+              <g id="artPlate" style="display:none">
+                <path d="M180 40 300 76v104c0 44-52 74-120 90-68-16-120-46-120-90V76z" fill="url(#g-brass)" stroke="#7a5f2b" stroke-width="2"/>
+                <path d="M180 56 284 88v88c0 36-44 62-104 76-60-14-104-40-104-76V88z" fill="none" stroke="#f0dcb2" stroke-width="1.2" opacity=".7"/>
+                <text id="engName3" x="180" y="160" text-anchor="middle" font-size="30" fill="#2b2116" font-family="Ruq,serif">اسمك</text>
+                <text x="180" y="196" text-anchor="middle" font-size="8.5" fill="#5a4520" letter-spacing="3">EST. 2019</text>
+              </g>
+            </svg>
+          </div>
+          <p class="stage__note">معاينة تقريبية على الشاشة — الخط النهائي بيتظبط على المقاس الحقيقي.</p>
         </div>
-        <p class="mugNote">معاينة تقريبية على الشاشة — الشكل النهائي بنبعتلك صورته قبل الحفر.</p>
       </div>
     </div>
   </section>
 
-  <div class="occ" id="occ">
-    <div class="wrap row">
-      <span>عيد ميلاد</span><span>خطوبة وجواز</span><span>تخرج</span><span>مولود جديد</span><span>عيد الأم</span><span>تكريم شغل</span><span>هدايا أصحاب</span><span>ذكرى سنوية</span>
-    </div>
-  </div>
-
-  <section id="products">
+  <section class="svc" id="svc">
     <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <span class="mark">المنتجات</span>
-          <h2 style="margin-top:12px">اللي بنحفره</h2>
-          <p>كل حاجة بنحفرها بعد ما تشوف التصميم. السعر النهائي على واتساب حسب الاسم والخامة، والأرقام اللي تحت للديمو.</p>
-        </div>
+      <div class="svc__head rv">
+        <h2>القطع اللي بننقشها</h2>
+        <p>كل قطعة ليها مقاس وخامة مكتوبة. السعر بيزيد مع طول الاسم أو عدد القطع.</p>
       </div>
-      <div class="grid4">
-        <article class="prod reveal">
-          <figure><img src="assets/img/nb-p1.webp" alt="مج أسود بحفر زخرفي" loading="lazy" width="1200" height="1200"></figure>
-          <div class="body">
-            <h3>مج</h3>
-            <span class="spec">سيراميك ٣٣٠ مل · حفر على الوشين</span>
-            <div class="foot"><span class="price">من ٢٥٠ ج.م</span><button class="ask" data-item="مج">اطلب</button></div>
-          </div>
+      <div class="sgrid">
+        <article class="scard rv">
+          <figure><img src="assets/img/nb-p1.webp" alt="مج أسود منقوش" loading="lazy"></figure>
+          <div class="b"><h3>مج سيراميك</h3><p>٣٣٠ مل · نقش على الوش · بيتغسل عادي</p>
+            <div class="l"><b>من ٢٥٠ ج.م</b><button data-item="مج سيراميك">اطلب</button></div></div>
         </article>
-        <article class="prod reveal">
-          <figure><img src="assets/img/nb-p2.webp" alt="لوحة خشب بحفر يدوي" loading="lazy" width="1200" height="1200"></figure>
-          <div class="body">
-            <h3>لوحة خشب</h3>
-            <span class="spec">٢٠×٢٥ · خشب زان · حفر بارز</span>
-            <div class="foot"><span class="price">من ٤٥٠ ج.م</span><button class="ask" data-item="لوحة خشب">اطلب</button></div>
-          </div>
+        <article class="scard rv">
+          <figure><img src="assets/img/nb-p2.webp" alt="لوح خشب منقوش" loading="lazy"></figure>
+          <div class="b"><h3>لوح خشب</h3><p>٢٠×٢٥ سم · خشب زان · نقش بارز</p>
+            <div class="l"><b>من ٤٥٠ ج.م</b><button data-item="لوح خشب">اطلب</button></div></div>
         </article>
-        <article class="prod reveal">
-          <figure><img src="assets/img/nb-p3.webp" alt="درع نحاسي بحفر زخرفي" loading="lazy" width="1200" height="1200"></figure>
-          <div class="body">
-            <h3>درع</h3>
-            <span class="spec">نحاس · قاعدة خشب · للتكريم</span>
-            <div class="foot"><span class="price">من ٧٥٠ ج.م</span><button class="ask" data-item="درع">اطلب</button></div>
-          </div>
+        <article class="scard rv">
+          <figure><img src="assets/img/nb-p3.webp" alt="درع نحاسي منقوش" loading="lazy"></figure>
+          <div class="b"><h3>درع نحاس</h3><p>قاعدة خشب · للتكريم والشغل</p>
+            <div class="l"><b>من ٧٥٠ ج.م</b><button data-item="درع نحاس">اطلب</button></div></div>
         </article>
-        <article class="prod reveal">
-          <figure><img src="assets/img/nb-work.webp" alt="حفر على لوح نحاسي في الورشة" loading="lazy" width="1600" height="1067"></figure>
-          <div class="body">
-            <h3>إطار أو برواز</h3>
-            <span class="spec">١٥×٢٠ أو ٢٠×٢٥ · حفر الاسم والتاريخ</span>
-            <div class="foot"><span class="price">من ٤٠٠ ج.م</span><button class="ask" data-item="إطار أو برواز">اطلب</button></div>
-          </div>
+        <article class="scard rv">
+          <figure><img src="assets/img/nb-work.webp" alt="نقش على لوح نحاسي في الورشة" loading="lazy"></figure>
+          <div class="b"><h3>إطار أو برواز</h3><p>١٥×٢٠ أو ٢٠×٢٥ · نقش الاسم والتاريخ</p>
+            <div class="l"><b>من ٤٠٠ ج.م</b><button data-item="إطار أو برواز">اطلب</button></div></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="steps" id="how">
+  <section class="how" id="how">
     <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <span class="mark">الخطوات</span>
-          <h2 style="margin-top:12px">إزاي الطلب بيمشي</h2>
-          <p>مفيش حفر قبل الموافقة على التصميم.</p>
+      <span class="kick rv">إزاي بيتعمل</span>
+      <h2 class="rv" style="margin-top:12px">تلات مراحل، ومفيش استعجال.</h2>
+      <div class="hgrid">
+        <div class="hitem rv">
+          <figure><img src="assets/img/nb-work.webp" alt="نقش يدوي على النحاس" loading="lazy"></figure>
+          <b>٠١ — الرسم</b><h3>الخط على ورق</h3><p>بنرسم الاسم على ورق بنفس المقاس، ونظبّط المسافات قبل ما نلمس القطعة.</p>
         </div>
-      </div>
-      <div class="steprow">
-        <div class="step reveal"><b>١</b><h3>كلّمنا على واتساب</h3><p>ابعت الاسم والمناسبة، وقولنا تحفر على إيه: مج، برواز، إطار أو درع.</p></div>
-        <div class="step reveal"><b>٢</b><h3>نبعتلك التصميم</h3><p>بنبعتلك صورة الحفر على واتساب قبل ما نلمس الخامة، ونعدّل لحد ما يعجبك.</p></div>
-        <div class="step reveal"><b>٣</b><h3>بنحفر ونسلّم</h3><p>الحفر بياخد يومين لثلاثة. تستلم من الورشة في الأنفوشي أو نوصّلك في إسكندرية.</p></div>
-      </div>
-      <div class="work">
-        <figure class="reveal"><img src="assets/img/nb-work.webp" alt="إيد بتحفر على لوح نحاسي" loading="lazy" width="1600" height="1067"></figure>
-        <figure class="reveal"><img src="assets/img/nb-p2.webp" alt="لوحة خشب بحفر يدوي" loading="lazy" width="1200" height="1200"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <span class="mark">أسئلة</span>
-          <h2 style="margin-top:12px">اللي بيتسأل كتير</h2>
+        <div class="hitem rv">
+          <figure><img src="assets/img/nb-p2.webp" alt="تفاصيل النقش على الخشب" loading="lazy"></figure>
+          <b>٠٢ — النقش</b><h3>الإيد على القطعة</h3><p>النقش بيتعمل على مراحل، وبعد كل مرحلة بنشيل الغبار ونتأكد من العمق.</p>
         </div>
-      </div>
-      <div class="faq reveal">
-        <details open><summary>بتاخدوا وقت قد إيه؟</summary><p>يومين لثلاثة أيام عمل في العادي. الاسم الطويل أو الطقم الكبير بياخد وقت أطول، وبنقولك الميعاد على واتساب قبل ما تدفع.</p></details>
-        <details><summary>أقدر أشوف التصميم قبل الحفر؟</summary><p>أيوه. بنبعتلك صورة الحفر على واتساب الأول، وتعدّل الاسم أو الخط لحد ما ترضى، وبعدها بس بنبدأ.</p></details>
-        <details><summary>بتوصلوا بره إسكندرية؟</summary><p>بنشحن لكل المحافظات خلال ٣–٥ أيام عمل، وبنبعت رقم تتبع على واتساب.</p></details>
-        <details><summary>الحفر بيفضل مع الاستخدام؟</summary><p>الحفر على السيراميك والمعادن مش بيتأثر بالغسيل. بننصح بغسل المج بالماء والصابون العادي مش السلك.</p></details>
+        <div class="hitem rv">
+          <figure><img src="assets/img/nb-p3.webp" alt="درع نحاسي جاهز" loading="lazy"></figure>
+          <b>٠٣ — التشطيب</b><h3>التلميع والتغليف</h3><p>تلميع، تغليف كرافت، وكارت مكتوب بإيدنا. بنبعتلك صورة قبل التسليم.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="order" id="order">
     <div class="wrap">
-      <div class="reveal">
-        <span class="mark">الطلب</span>
-        <h2 style="margin-top:12px">ابعت الاسم وإحنا نجهّزه.</h2>
-        <p>املا الفورم، وهنرد عليك على واتساب بنفس اليوم بالتصميم والسعر. الدفع عند الاستلام جوه إسكندرية.</p>
-      </div>
-      <form id="orderForm" novalidate class="reveal">
-        <div class="field"><label for="f-name">الاسم</label><input id="f-name" required placeholder="اسمك"></div>
-        <div class="two">
-          <div class="field"><label for="f-phone">الموبايل (واتساب)</label><input id="f-phone" inputmode="tel" required placeholder="01xxxxxxxxx"></div>
-          <div class="field"><label for="f-item">المنتج</label>
-            <select id="f-item">
-              <option>مج — من ٢٥٠ ج.م</option>
-              <option>لوحة خشب — من ٤٥٠ ج.م</option>
-              <option>درع — من ٧٥٠ ج.م</option>
-              <option>إطار أو برواز — من ٤٠٠ ج.م</option>
-              <option>لسه مش قررت</option>
-            </select>
-          </div>
+      <div class="order__grid">
+        <div class="rv">
+          <span class="kick">الطلب</span>
+          <h2>ابعت الاسم والقطعة.</h2>
+          <p>هنرد عليك بنفس اليوم بتصميم على القطعة اللي تختارها. النقش مايبدأش قبل موافقتك على التصميم.</p>
         </div>
-        <div class="field"><label for="f-engrave">الاسم اللي هيتحفر</label><input id="f-engrave" maxlength="18" placeholder="مثال: مريم"></div>
-        <div class="field"><label for="f-note">المناسبة أو ملاحظة (اختياري)</label><textarea id="f-note" rows="3" placeholder="تخرج، عيد ميلاد، تكريم شغل..."></textarea></div>
-        <button type="submit">ابعت الطلب</button>
-        <div class="done" id="done" role="status" aria-live="polite"><b>وصلنا طلبك</b><p id="doneText"></p></div>
-      </form>
+        <form id="orderForm" novalidate class="rv">
+          <div class="two">
+            <div class="field"><label for="f-name">الاسم</label><input id="f-name" required placeholder="اسمك"></div>
+            <div class="field"><label for="f-phone">الموبايل (واتساب)</label><input id="f-phone" inputmode="tel" required placeholder="01xxxxxxxxx"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="f-item">القطعة</label>
+              <select id="f-item">
+                <option>مج سيراميك — من ٢٥٠ ج.م</option>
+                <option>لوح خشب — من ٤٥٠ ج.م</option>
+                <option>درع نحاس — من ٧٥٠ ج.م</option>
+                <option>إطار أو برواز — من ٤٠٠ ج.م</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-engrave">الاسم اللي هيتنقش</label><input id="f-engrave" maxlength="16" placeholder="مثال: مريم"></div>
+          </div>
+          <div class="field"><label for="f-note">المناسبة أو ملاحظة (اختياري)</label><textarea id="f-note" rows="2" placeholder="تخرج، عيد ميلاد، تكريم شغل..."></textarea></div>
+          <button type="submit">ابعت الطلب</button>
+          <div class="done" id="done" role="status" aria-live="polite"><b>وصلنا طلبك</b><p id="doneText"></p></div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div><b>نُقش بحري</b><br>حَرفة إسكندرية — ورشة الأنفوشي</div>
-    <div>حفر أسماء · توصيل داخل إسكندرية وشحن للمحافظات<br><span class="demo">موقع ديمو — الأسعار والبيانات تجريبية للعرض.</span></div>
+  <div class="wrap in">
+    <div><b>نُقش بحري</b> — ورشة نقش الأسماء · الأنفوشي، إسكندرية</div>
+    <div class="demo">موقع ديمو — الأسعار والبيانات تجريبية للعرض.</div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 
-  var input=document.getElementById('nameInput'), mug=document.getElementById('mugName');
-  function paint(){
-    var v=(input.value||'').trim();
-    mug.textContent=v||'اسمك';
-    var size=v.length>10?Math.max(16,40-(v.length-10)*2.6):40;
-    mug.setAttribute('font-size',size.toFixed(1));
-  }
-  input.addEventListener('input',paint);
-  document.getElementById('nameGo').addEventListener('click',function(){
-    paint();
-    var v=input.value.trim(); if(v){document.getElementById('f-engrave').value=v;}
-    document.getElementById('order').scrollIntoView({behavior:'smooth'});
-  });
-
+  var shapes={mug:{art:'artMug',tag:'مج سيراميك · ٣٣٠ مل',item:'مج سيراميك'},
+              plaque:{art:'artPlaque',tag:'لوح خشب · ٢٠×٢٥ سم',item:'لوح خشب'},
+              plate:{art:'artPlate',tag:'درع نحاس · قاعدة خشب',item:'درع نحاس'}};
+  var current='mug';
+  var input=document.getElementById('nameInput');
   var sel=document.getElementById('f-item');
-  document.querySelectorAll('.ask').forEach(function(b){
+
+  function paint(){
+    var v=(input.value||'').trim()||'اسمك';
+    ['engName','engName2','engName3'].forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      el.textContent=v;
+      var base=id==='engName'?40:(id==='engName2'?34:30);
+      var size=v.length>9?Math.max(14,base-(v.length-9)*2.4):base;
+      el.setAttribute('font-size',size.toFixed(1));
+    });
+  }
+  function showShape(k){
+    current=k;
+    Object.keys(shapes).forEach(function(key){
+      document.getElementById(shapes[key].art).style.display=(key===k?'':'none');
+    });
+    document.getElementById('stageTag').textContent=shapes[k].tag;
+    document.querySelectorAll('#pick button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-shape')===k);});
+    Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(shapes[k].item)===0)sel.selectedIndex=o.index;});
+    paint();
+  }
+  document.querySelectorAll('#pick button').forEach(function(b){
+    b.addEventListener('click',function(){showShape(b.getAttribute('data-shape'));});
+  });
+  input.addEventListener('input',paint);
+  document.getElementById('goBtn').addEventListener('click',function(){
+    paint();
+    var v=input.value.trim();
+    if(v){document.getElementById('f-engrave').value=v;}
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    document.getElementById('f-name').focus({preventScroll:true});
+  });
+  document.querySelectorAll('.scard button').forEach(function(b){
     b.addEventListener('click',function(){
-      var w=b.getAttribute('data-item');
-      Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(w)===0){sel.selectedIndex=o.index;}});
+      var it=b.getAttribute('data-item');
+      Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(it)===0)sel.selectedIndex=o.index;});
+      if(it==='مج سيراميك')showShape('mug');
+      if(it==='لوح خشب')showShape('plaque');
+      if(it==='درع نحاس')showShape('plate');
       document.getElementById('order').scrollIntoView({behavior:'smooth'});
-      document.getElementById('f-name').focus({preventScroll:true});
     });
   });
+  paint();
 
   var f=document.getElementById('orderForm');
   f.addEventListener('submit',function(ev){
@@ -374,7 +371,7 @@ footer b{color:#fff;font-family:'Ruqaa';font-size:19px}
     var n=document.getElementById('f-name').value.trim(), p=document.getElementById('f-phone').value.trim();
     var e=document.getElementById('f-engrave').value.trim();
     if(!n||p.replace(/\D/g,'').length<8){(!n?document.getElementById('f-name'):document.getElementById('f-phone')).focus();return;}
-    document.getElementById('doneText').textContent='شكرًا '+n+'، طلبك ('+sel.value+(e?' — حفر: '+e:'')+') اتسجل. هنبعتلك التصميم على واتساب '+p+' قبل الحفر.';
+    document.getElementById('doneText').textContent='شكرًا '+n+'، طلبك اتسجل: '+sel.value+(e?' — النقش: '+e:'')+'. هنبعتلك التصميم على واتساب '+p+' قبل ما نبدأ النقش.';
     document.getElementById('done').classList.add('on');
     f.querySelectorAll('.field,button[type=submit]').forEach(function(el){el.style.display='none';});
   });
